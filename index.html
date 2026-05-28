@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Restaurant POS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Restaurant Billing System</p>
+        <h1>KFC</h1>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Staff POS
+      </div>
+    </header>
+
+    <section class="pos-grid">
+      <section class="panel menu-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Menu</p>
+            <h2>Products</h2>
+          </div>
+          <span class="item-count" id="menuCount">0 Items</span>
+        </div>
+
+        <div class="product-grid" id="productList"></div>
+      </section>
+
+      <section class="panel order-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Current Sale</p>
+            <h2>Order Details</h2>
+          </div>
+          <button class="ghost-btn" id="clearOrderBtn" type="button">Clear</button>
+        </div>
+
+        <label class="field-label" for="customerPhone">Customer Phone Number</label>
+        <input class="phone-input" id="customerPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+        <p class="form-message" id="formMessage" role="alert"></p>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="totals-box">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <strong id="subtotalAmount">৳0.00</strong>
+          </div>
+          <div class="total-row">
+            <span>VAT (10%)</span>
+            <strong id="vatAmount">৳0.00</strong>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <strong id="totalAmount">৳0.00</strong>
+          </div>
+        </div>
+
+        <button class="print-btn" id="printVoucherBtn" type="button">Print Voucher</button>
+      </section>
+    </section>
+
+    <section class="panel sales-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Saved Daily Data</p>
+          <h2>Today's Sales Report</h2>
+        </div>
+        <button class="ghost-btn danger-btn" id="clearSalesBtn" type="button">Clear Daily Data</button>
+      </div>
+
+      <div class="sales-summary">
+        <div class="summary-card">
+          <span>Date</span>
+          <strong id="salesDate">-</strong>
+        </div>
+        <div class="summary-card">
+          <span>Bills Printed</span>
+          <strong id="billsCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>Products Sold</span>
+          <strong id="productsSoldCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>Total Amount</span>
+          <strong id="dailyTotalAmount">৳0.00</strong>
+        </div>
+      </div>
+
+      <div class="sales-table-wrap">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity Sold</th>
+              <th>Sales Amount</th>
+            </tr>
+          </thead>
+          <tbody id="dailySalesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section class="receipt-paper" id="receiptArea">
+    <div class="receipt-header">
+      <h2>X Restaurant</h2>
+      <p>Official Sales Voucher</p>
+    </div>
+
+    <div class="receipt-meta">
+      <div>
+        <span>Date & Time</span>
+        <strong id="receiptDate">-</strong>
+      </div>
+      <div>
+        <span>Customer Phone</span>
+        <strong id="receiptPhone">-</strong>
+      </div>
+    </div>
+
+    <table class="receipt-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="receiptItems"></tbody>
+    </table>
+
+    <div class="receipt-totals">
+      <div>
+        <span>Subtotal</span>
+        <strong id="receiptSubtotal">৳0.00</strong>
+      </div>
+      <div>
+        <span>VAT (10%)</span>
+        <strong id="receiptVat">৳0.00</strong>
+      </div>
+      <div class="receipt-grand">
+        <span>Total Amount</span>
+        <strong id="receiptTotal">৳0.00</strong>
+      </div>
+    </div>
+
+    <p class="receipt-footer">Thank you for dining with X Restaurant.</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
